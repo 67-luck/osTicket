@@ -1198,7 +1198,7 @@ class Format {
         if (gettype($timestamp) === 'string')
             $timestamp = strtotime($timestamp);
         $from = $from ?: Misc::gmtime();
-        if (gettype($timestamp) === 'string')
+        if (is_string($from) && !is_numeric($from))
             $from = strtotime($from);
         $timeDiff = $from - $timestamp;
         $absTimeDiff = abs($timeDiff);
